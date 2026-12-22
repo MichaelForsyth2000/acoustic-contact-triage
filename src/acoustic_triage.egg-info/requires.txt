@@ -1,0 +1,13 @@
+numpy
+scipy
+pandas
+matplotlib
+scikit-learn
+soundfile
+certifi
+
+[dev]
+pytest>=9
+
+[ml]
+torch

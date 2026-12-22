@@ -1,0 +1,17 @@
+Metadata-Version: 2.4
+Name: acoustic-triage
+Version: 0.1.0
+Summary: Operator aid that classifies, flags and ranks underwater vessel noise
+License-Expression: MIT
+Requires-Python: >=3.12
+Requires-Dist: numpy
+Requires-Dist: scipy
+Requires-Dist: pandas
+Requires-Dist: matplotlib
+Requires-Dist: scikit-learn
+Requires-Dist: soundfile
+Requires-Dist: certifi
+Provides-Extra: dev
+Requires-Dist: pytest>=9; extra == "dev"
+Provides-Extra: ml
+Requires-Dist: torch; extra == "ml"
