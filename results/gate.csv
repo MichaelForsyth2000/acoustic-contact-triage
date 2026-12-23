@@ -2,4 +2,5 @@ model,compared with,accepted,accuracy,confidence_error,recall_background,recall_
 sonar features,,True,0.6025,0.0157,0.8039,0.5643,0.4622,0.5796,0.6026
 small CNN,sonar features,False,0.6256,0.0366,0.8722,0.6107,0.4044,0.5349,0.7059
 all three combined,sonar features,False,0.6447,0.0913,0.9008,0.5929,0.4542,0.5673,0.7084
-"sonar features, a tenth of the ships",sonar features,False,0.53,0.077,0.8647,0.5996,0.2025,0.4449,0.5385
+"all three, confidence adjusted",sonar features,True,0.6447,0.014,0.9008,0.5929,0.4542,0.5673,0.7084
+"sonar features, a tenth of the ships","all three, confidence adjusted",False,0.53,0.077,0.8647,0.5996,0.2025,0.4449,0.5385

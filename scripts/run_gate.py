@@ -50,6 +50,7 @@ attempts = {
     "sonar features": sonar_model(1.0),
     "small CNN": saved("data/processed/cnn_probabilities.csv"),
     "all three combined": saved(COMBINED),
+    "all three, confidence adjusted": saved("data/processed/shortlists.csv"),  # step 6's fix
     "sonar features, a tenth of the ships": sonar_model(0.1),  # a bad update, to see it blocked
 }
 mlflow.set_tracking_uri("sqlite:///data/mlflow.db")

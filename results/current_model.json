@@ -1,10 +1,10 @@
 {
- "model": "sonar features",
- "accuracy": 0.6025,
- "confidence_error": 0.0157,
- "recall_background": 0.8039,
- "recall_cargo": 0.5643,
- "recall_passengership": 0.4622,
- "recall_tanker": 0.5796,
- "recall_tug": 0.6026
+ "model": "all three, confidence adjusted",
+ "accuracy": 0.6447,
+ "confidence_error": 0.014,
+ "recall_background": 0.9008,
+ "recall_cargo": 0.5929,
+ "recall_passengership": 0.4542,
+ "recall_tanker": 0.5673,
+ "recall_tug": 0.7084
 }
