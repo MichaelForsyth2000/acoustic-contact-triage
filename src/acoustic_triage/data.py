@@ -5,6 +5,7 @@ import pandas as pd
 
 RAW = Path("data/raw/uniqueship")
 FEATURES = Path("data/processed/features.csv")
+PICTURES = Path("data/processed/pictures.npy")
 CLASSES = ["cargo", "tanker", "tug", "passengership", "background"]
 FOLDS = range(1, 6)
 KEEP = ["path", "label", "MMSI", "date", "hydrophone", "mean_distance"]
