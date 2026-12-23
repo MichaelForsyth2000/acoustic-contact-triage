@@ -49,6 +49,17 @@ def test_made_up_and_misattributed_numbers_are_caught():
     assert "numbers are real" in failed(changed(statements=[*good[:3], wrong_source]))
 
 
+def test_swapped_numbers_are_caught():
+    good = [s.model_dump() for s in template_report(GIVEN).statements]
+    for text, source in [
+        ("The classifier gives 40% to cargo ship and 45% to tanker.", "classifier"),
+        ("The classifier puts cargo ship at 40%.", "classifier"),
+        ("Of the 10 closest recordings, 4 are tankers and 6 are cargo ships.", "similar"),
+    ]:
+        swapped = {"text": text, "evidence": [source]}
+        assert failed(changed(statements=[*good[:3], swapped])) == ["numbers fit names"]
+
+
 def test_describing_the_scale_is_not_a_made_up_number():
     good = [s.model_dump() for s in template_report(GIVEN).statements]
     fine = {"text": "The risk score is 52 out of 100, on a scale from 0 to 100.", "evidence": ["queue"]}

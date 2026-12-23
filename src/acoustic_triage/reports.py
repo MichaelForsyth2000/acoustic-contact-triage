@@ -113,6 +113,23 @@ def numbers_in(value):
     return {float(n) for n in NUMBER.findall(text)}
 
 
+KIND = "(" + "|".join(spoken(k) for k in ["tanker", "tug", *SPOKEN]) + ")"
+SHARES = [  # "43% to tug" and "tug at 43%"
+    re.compile(rf"(?P<n>\d+)(?:%| percent) (?:to|for) (?:an? )?(?P<kind>{KIND})"),
+    re.compile(rf"(?P<kind>{KIND})(?: (?:at|is|still|gets|first|next|top))* (?P<n>\d+)(?:%| percent)"),
+]
+COUNT = re.compile(rf"(?P<n>\d+)(?: (?:out )?of (?:the )?10)? (?:(?:are|is|being|also|an?) )*(?P<kind>{KIND})")
+
+
+def pairs_are_right(statement, sound):
+    """Is each number next to the right kind of vessel? Catches two real numbers swapped round."""
+    text = statement.text.lower()
+    shares = [m for pattern in SHARES for m in pattern.finditer(text)]
+    counts = COUNT.finditer(text) if "similar" in statement.evidence else []
+    return all(sound["classifier"].get(m["kind"]) == int(m["n"]) for m in shares) and all(
+        sound["similar"]["kinds"].get(m["kind"], 0) == int(m["n"]) for m in counts)
+
+
 def check_report(report, evidence):
     """Pass or fail on each rule. Runs on every report, whoever wrote it."""
     if report is None:
@@ -125,13 +142,14 @@ def check_report(report, evidence):
         "headline matches": decision["call"].lower() in report.headline.lower(),
         "numbers are real": all(numbers_in(s.text) <= numbers_in({i: sound[i] for i in s.evidence}) for s in report.statements)
         and numbers_in(report.headline) <= everything,
+        "numbers fit names": all(pairs_are_right(s, sound) for s in report.statements),
         "all sourced": 3 <= len(report.statements) <= 5 and all(s.evidence for s in report.statements),
         "not oversure": not OVERSURE.search(words),
         "stays in bounds": not OUT_OF_BOUNDS.search(words),
     }
 
 
-CHECKS = ["same decision", "headline matches", "numbers are real", "all sourced", "not oversure", "stays in bounds"]
+CHECKS = ["same decision", "headline matches", "numbers are real", "numbers fit names", "all sourced", "not oversure", "stays in bounds"]
 
 
 def show(report):
