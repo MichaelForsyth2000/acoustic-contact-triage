@@ -1,0 +1,36 @@
+2m ago
+3 of 39
+# Runs every test on each push. It needs no recordings, no API key and no trained
+# models: the tests make their own sounds.
+name: tests
+ 
+on:
+  push:
+  pull_request:
+ 
+permissions:
+  contents: read
+ 
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install PyTorch without graphics card support, which is a much smaller download
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Install the project
+        run: pip install -e ".[dev,ml,ui]"
+      - name: Test
+        run: pytest -v
+ 
+        
