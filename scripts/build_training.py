@@ -10,7 +10,7 @@ import numpy as np
 from acoustic_triage.data import EVIDENCE
 from acoustic_triage.local_writer import conversation
 from acoustic_triage.reports import check_report
-from acoustic_triage.teacher import teacher_report
+from acoustic_triage.teacher import right_conclusion, teacher_report
 
 OUT = Path("data/processed/lessons")
 SIZES = {"train": ([3, 4, 5], 150), "valid": ([2], 12)}  # folds to use, contacts of each kind
@@ -27,7 +27,7 @@ for name, (folds, each) in SIZES.items():
     for seed, r in enumerate(chosen):
         given = {"decision": r["decision"], "evidence": r["evidence"]}
         report = teacher_report(given, seed)
-        checks = check_report(report, given)
+        checks = {**check_report(report, given), "right conclusion": right_conclusion(report, given)}
         assert all(checks.values()), f"{r['contact']} fails its own check: {checks}\n{report}"
         lessons.append({"messages": [*conversation(given), {"role": "assistant", "content": report.model_dump_json()}]})
     (OUT / f"{name}.jsonl").write_text("\n".join(json.dumps(x) for x in lessons) + "\n")

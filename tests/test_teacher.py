@@ -4,7 +4,7 @@ from test_reports import GIVEN
 
 from acoustic_triage.local_writer import read_report
 from acoustic_triage.reports import check_report
-from acoustic_triage.teacher import teacher_report
+from acoustic_triage.teacher import right_conclusion, teacher_report, verdict, with_verdict
 
 
 def test_lessons_pass_every_check_whatever_the_wording():
@@ -14,7 +14,18 @@ def test_lessons_pass_every_check_whatever_the_wording():
                                propeller={"pulses_per_second": 2.5, "db_above_noise": 16})
     for given in [GIVEN, unknown]:
         for seed in range(30):
-            assert all(check_report(teacher_report(given, seed), given).values())
+            report = teacher_report(given, seed)
+            assert all(check_report(report, given).values())
+            assert right_conclusion(report, given)
+
+
+def test_a_wrong_conclusion_is_caught():
+    disagree = copy.deepcopy(GIVEN)
+    disagree["evidence"]["similar"]["kinds"] = {"background noise": 9, "tanker": 1}
+    assert verdict(GIVEN) == ("all", "fit the call")
+    assert verdict(disagree)[0] == "mixed"
+    assert with_verdict(disagree)["evidence"]["similar"]["verdict"] == "mixed"
+    assert not right_conclusion(teacher_report(GIVEN), disagree)
 
 
 def test_a_reply_is_read_even_with_words_around_it():

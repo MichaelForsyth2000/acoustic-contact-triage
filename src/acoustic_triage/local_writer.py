@@ -5,6 +5,7 @@ import re
 from pydantic import ValidationError
 
 from acoustic_triage.reports import INSTRUCTIONS, Report, ask
+from acoustic_triage.teacher import with_verdict
 
 MODEL = "Qwen/Qwen3-0.6B"  # 600 million weights, about 1.5 GB, Apache 2.0 licence
 ADAPTER = "models/writer"  # what fine-tuning adds to it
@@ -19,7 +20,7 @@ Each evidence list may only use: classifier, shortlist, familiarity, tones, prop
 
 
 def conversation(evidence):
-    return [{"role": "system", "content": INSTRUCTIONS + FORM}, {"role": "user", "content": ask(evidence)}]
+    return [{"role": "system", "content": INSTRUCTIONS + FORM}, {"role": "user", "content": ask(with_verdict(evidence))}]
 
 
 def read_report(text):

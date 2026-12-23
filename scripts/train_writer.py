@@ -12,14 +12,14 @@ import sys
 from acoustic_triage.local_writer import ADAPTER, MODEL
 
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-parser.add_argument("--lessons", type=int, default=1200, help="how many lessons to learn from")
+parser.add_argument("--lessons", type=int, default=800, help="how many lessons to learn from")
 args = parser.parse_args()
 
 BATCH = 2
 settings = {
     "--model": MODEL,
     "--data": "data/processed/lessons",
-    "--adapter-path": ADAPTER if args.lessons >= 1200 else "models/writer_trial",
+    "--adapter-path": ADAPTER if args.lessons >= 800 else "models/writer_trial",
     "--batch-size": BATCH,
     "--iters": args.lessons // BATCH,
     "--learning-rate": 1e-4,

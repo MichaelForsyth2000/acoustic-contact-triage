@@ -11,6 +11,7 @@ from mlx_lm import load
 
 from acoustic_triage.local_writer import ADAPTER, MODEL, local_report
 from acoustic_triage.reports import Report, check_report, show
+from acoustic_triage.teacher import right_conclusion
 
 saved = json.loads(Path("results/reports.json").read_text())  # step 10: the same evidence, and what Claude wrote
 jobs = [(old["writer"], old, old["report"] and Report(**old["report"]), None, None) for old in saved]
@@ -25,14 +26,23 @@ for name, adapter in [("small model", None), ("small model, trained", ADAPTER)]:
         print(f"\r{name}: {n} of {len(asked)}", end="", flush=True)
     print()
 
+
+def all_checks(writer, report, given):
+    checks = check_report(report, given)
+    if writer.startswith("small model, trained"):  # it uses the teacher's phrases, so code can read its conclusion
+        checks["right conclusion"] = right_conclusion(report, given)
+    return checks
+
+
 rows, reports = [], []
 for writer, old, report, reply, seconds in jobs:
-    checks = check_report(report, old["given"])
+    checks = all_checks(writer, report, old["given"])
     rows.append({"writer": writer, "fits the form": report is not None, **checks, "all passed": all(checks.values()), "seconds": seconds})
     if writer.startswith("small"):
         reports.append({"writer": writer, "really": old["really"], "given": old["given"],
                         "report": report and report.model_dump(), "reply": reply, "checks": checks})
 results = pd.DataFrame(rows)
+results = results[[c for c in results if c not in ("all passed", "seconds")] + ["all passed", "seconds"]]
 summary = results.groupby("writer", sort=False).mean()
 summary.insert(0, "reports", results.groupby("writer", sort=False).size())
 print("\n" + summary.round(2).to_string())
@@ -44,6 +54,6 @@ for writer in ["small model", "small model, trained", "small model, trained, wit
     report, reply = next((job[2], job[3]) for job in jobs if job[0] == writer)
     print(f"\n--- {writer} ---\n{show(report) if report else 'no usable report: ' + reply[:500]}")
 for writer, old, report, reply, _ in jobs:
-    failed = [name for name, passed in check_report(report, old["given"]).items() if not passed]
+    failed = [name for name, passed in all_checks(writer, report, old["given"]).items() if not passed]
     if failed and writer.startswith("small model, trained"):
         print(f"\nFAILED {failed} by {writer}:\n{show(report) if report else 'no usable report: ' + reply[:500]}")
