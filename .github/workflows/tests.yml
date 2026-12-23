@@ -1,16 +1,14 @@
-2m ago
-3 of 39
 # Runs every test on each push. It needs no recordings, no API key and no trained
 # models: the tests make their own sounds.
 name: tests
- 
+
 on:
   push:
   pull_request:
- 
+
 permissions:
   contents: read
- 
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -32,5 +30,3 @@ jobs:
         run: pip install -e ".[dev,ml,ui]"
       - name: Test
         run: pytest -v
- 
-        
