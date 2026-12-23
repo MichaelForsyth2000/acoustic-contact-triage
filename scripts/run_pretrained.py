@@ -7,7 +7,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from acoustic_triage.baselines import feature_columns, fold_scores
-from acoustic_triage.data import EMBEDDINGS, FEATURES
+from acoustic_triage.data import COMBINED, EMBEDDINGS, FEATURES
 from acoustic_triage.splits import make_folds
 
 table = pd.read_csv(FEATURES, low_memory=False)
@@ -47,6 +47,9 @@ for split in ["new vessel", "random clip"]:
     if split == "new vessel":
         answers["sonar + CNN"] = beliefs["sonar"] + cnn[classes].to_numpy()
         answers["all three"] = beliefs["pretrained"] + beliefs["sonar"] + cnn[classes].to_numpy()
+        combined = pd.DataFrame(answers["all three"] / 3, columns=classes)
+        combined.insert(0, "path", table["path"])
+        combined.to_csv(COMBINED, index=False)  # for the confidence step
     for name, belief in answers.items():
         predicted = np.array(classes)[belief.argmax(1)].astype(object)
         scores = fold_scores(table, folds, predicted)
