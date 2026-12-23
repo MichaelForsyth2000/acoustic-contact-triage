@@ -1,4 +1,4 @@
-"""Choose the CNN's training settings without looking at any test ship.
+"""Compare the CNN's training settings without looking at fold 1's test ships.
 
 Uses only the training part of fold 1. Each setting is scored on ships held back
 from that training part, with two different sets of held-back ships.
