@@ -25,6 +25,7 @@ ml = ["torch"]
 llm = ["anthropic>=2.25"]
 local = ["mlx-lm>=0.32"]
 ops = ["mlflow>=3"]
+ui = ["streamlit>=1.50"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

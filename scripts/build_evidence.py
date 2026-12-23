@@ -37,6 +37,12 @@ def listen(path):
     return tones or "no clear tones", beat if clear else "no clear beat"
 
 
+def closest(matches, how_many=3):
+    """The best matches to show an operator, no two from the same passage."""
+    best = matches.drop_duplicates("passage").head(how_many)
+    return [{"clip": m.path, "kind": m.label, "date": str(m.date)} for m in best.itertuples()]
+
+
 def main():
     contacts = pd.read_csv("data/processed/contacts.csv")
     table, pictures, numbers = load_everything()
@@ -74,6 +80,7 @@ def main():
             tones, beat = heard[i]
             records.append({
                 "contact": contacts["contact"][i], "fold": k, "really": contacts["really"][i],
+                "clip": table["path"][middle[i]], "matches": closest(table.iloc[past[matches]]),
                 "decision": {"call": call, "confidence": sure, "action": next_step(wrong)},
                 "evidence": {
                     "classifier": {spoken(name): int(round(100 * p)) for name, p in likely.items()},
