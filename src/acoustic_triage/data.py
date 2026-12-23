@@ -8,12 +8,14 @@ FEATURES = Path("data/processed/features.csv")
 PICTURES = Path("data/processed/pictures.npy")
 EMBEDDINGS = Path("data/processed/embeddings.npy")
 COMBINED = Path("data/processed/combined_probabilities.csv")
+UNKNOWNS = Path("data/processed/unknowns")  # the same three, for vessel types never trained on
 CLASSES = ["cargo", "tanker", "tug", "passengership", "background"]
+UNKNOWN = ["fishing", "pleasurecraft", "sailing"]
 FOLDS = range(1, 6)
 KEEP = ["path", "label", "MMSI", "date", "hydrophone", "mean_distance"]
 
 
-def load_clips():
+def load_clips(classes=CLASSES):
     """One row per clip. Columns fold_1 to fold_5 say train, validation or test."""
     clips = None
     for fold in FOLDS:
@@ -23,7 +25,7 @@ def load_clips():
             ).assign(**{f"fold_{fold}": part})
             for part in ["train", "validation", "test"]
         )
-        rows = rows[rows["label"].isin(CLASSES)]
+        rows = rows[rows["label"].isin(classes)]
         if clips is None:
             clips = rows
         else:
