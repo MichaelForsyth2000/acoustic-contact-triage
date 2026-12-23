@@ -45,6 +45,8 @@ names, chance = by_contact(chance, passage)
 _, unfamiliar = by_contact(scores["unknown_score"].to_numpy(), passage)
 _, first = np.unique(passage, return_index=True)
 kind = kind[first]
+pd.DataFrame(chance, columns=CLASSES).assign(contact=names, unfamiliar=unfamiliar, really=kind).to_csv(
+    "data/processed/contacts.csv", index=False)  # for the reports
 answer = np.array(CLASSES)[chance.argmax(axis=1)]
 auto_right = answer == kind
 print(f"{len(names)} contacts, {np.isin(kind, CLASSES).mean():.0%} of a kind it knows. Automatic answers right: {auto_right.mean():.1%}")

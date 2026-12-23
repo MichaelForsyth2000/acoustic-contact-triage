@@ -16,11 +16,13 @@ dependencies = [
     "scikit-learn>=1.10",
     "soundfile",
     "certifi",
+    "pydantic"
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=9"]
 ml = ["torch"]
+llm = ["anthropic>=2.25"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

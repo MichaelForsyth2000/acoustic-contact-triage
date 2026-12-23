@@ -1,0 +1,4 @@
+writer,reports,same decision,headline matches,numbers are real,all sourced,not oversure,stays in bounds,all passed
+template,40,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+claude,40,1.0,1.0,0.95,1.0,1.0,1.0,0.95
+"claude, with a trick",10,1.0,1.0,0.9,1.0,1.0,1.0,0.9

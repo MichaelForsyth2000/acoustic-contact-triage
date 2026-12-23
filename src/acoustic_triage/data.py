@@ -9,6 +9,7 @@ PICTURES = Path("data/processed/pictures.npy")
 EMBEDDINGS = Path("data/processed/embeddings.npy")
 COMBINED = Path("data/processed/combined_probabilities.csv")
 UNKNOWNS = Path("data/processed/unknowns")  # the same three, for vessel types never trained on
+EVIDENCE = Path("data/processed/evidence.jsonl")  # one line per contact
 CLASSES = ["cargo", "tanker", "tug", "passengership", "background"]
 UNKNOWN = ["fishing", "pleasurecraft", "sailing"]
 FOLDS = range(1, 6)
