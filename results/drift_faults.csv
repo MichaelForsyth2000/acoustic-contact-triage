@@ -1,0 +1,6 @@
+fault,difference,alarm,right,most changed
+nothing wrong,0.1298,False,0.615,band_198
+everything quieter,0.1298,False,0.615,band_198
+electrical hum,0.2172,True,0.41,band_50
+muffled,0.4059,True,0.385,band_3175
+hiss,0.4189,True,0.36,band_8000
